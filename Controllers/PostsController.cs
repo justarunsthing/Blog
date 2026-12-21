@@ -225,6 +225,8 @@ namespace Blog.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("BlogId,Title,Abstract,Content,Status,Image,Position")] Post post, List<string> tagValues)
         {
+            post.Content = PostContent.Normalize(post.Content);
+
             var upload = await _imageService.ReadUploadAsync(post.Image);
 
             if (!upload.IsAllowed)
@@ -322,6 +324,8 @@ namespace Blog.Controllers
                 return Forbid();
             }
 
+            _context.Entry(post).State = EntityState.Detached;
+            post.Content = PostContent.Normalize(post.Content);
             ViewData["BlogId"] = new SelectList(_context.Blogs, "Id", "Name", post.BlogId);
             ViewData["TagValues"] = string.Join(",", post.Tags.Select(t => t.Text));
 
@@ -336,6 +340,8 @@ namespace Blog.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,BlogId,Title,Abstract,Content,Status,Position")] Post post, IFormFile newImage, List<string> tagValues)
         {
+            post.Content = PostContent.Normalize(post.Content);
+
             if (id != post.Id)
             {
                 return NotFound();

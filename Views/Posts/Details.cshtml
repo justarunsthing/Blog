@@ -35,7 +35,7 @@
             <img class="post-cover" src="/media/posts/@Model.Post.Id?v=@((Model.Post.Updated ?? Model.Post.Created).Ticks)" alt="@Model.Post.Title" />
         }
         <div class="post-body">
-            @Html.Raw(Model.Post.Content)
+            @Html.Raw(PostContent.Normalize(Model.Post.Content))
         </div>
         @if (Model.Post.Tags.Any())
         {

@@ -62,6 +62,24 @@
         toolbar: toolbar,
         buttons: {
             codeBlock: codeBlockButton
+        },
+        callbacks: {
+            onPaste: function (event) {
+                var nativeEvent = event.originalEvent || event;
+                var clipboard = nativeEvent.clipboardData;
+                if (!clipboard) {
+                    return;
+                }
+
+                var text = (clipboard.getData('text/plain') || '').replace(/^\uFEFF/, '').trim();
+                if (text.charAt(0) !== '<' || text.indexOf('</') === -1) {
+                    return;
+                }
+
+                event.preventDefault();
+                nativeEvent.preventDefault();
+                $content.summernote('pasteHTML', text);
+            }
         }
     });
 }(jQuery));
