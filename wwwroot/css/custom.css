@@ -8,6 +8,10 @@
     --copper-bright: #c2410c;
     --copper-soft: #fff1e8;
     --teal: #0f766e;
+    --font-sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --bs-body-font-family: var(--font-sans);
+    --bs-btn-font-family: var(--font-sans);
 }
 
 html {
@@ -22,7 +26,7 @@ body {
     padding-bottom: 4.75rem;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans);
 }
 
 #mainNav,
@@ -477,7 +481,7 @@ header.masthead .post-heading .subheading {
 .post-series a span {
     display: block;
     margin-bottom: 0.25rem;
-    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -513,7 +517,7 @@ header.masthead .post-heading .subheading {
 }
 
 .post-body {
-    font-family: Lora, Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.12rem;
     line-height: 1.85;
 }
@@ -574,7 +578,7 @@ header.masthead .post-heading .subheading {
     border-radius: 999px;
     background: var(--copper-soft);
     color: var(--copper);
-    font-family: "Open Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.78rem;
     font-weight: 700;
     text-decoration: none;
@@ -682,10 +686,19 @@ header.masthead .post-heading .subheading {
     font-weight: 700;
 }
 
+.lede,
+.prose-page p {
+    font-family: var(--font-serif);
+}
+
 .lede {
-    font-family: Lora, Georgia, serif;
     font-size: 1.3rem;
     line-height: 1.6;
+}
+
+.prose-page p {
+    font-size: 1.12rem;
+    line-height: 1.85;
 }
 
 .about-grid {
@@ -786,7 +799,7 @@ textarea.form-control {
 
 .note-editable,
 .note-placeholder {
-    font-family: Lora, Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.05rem !important;
     background: #fff;
 }
