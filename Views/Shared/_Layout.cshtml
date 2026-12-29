@@ -161,23 +161,22 @@
 	</main>
 
 	<footer class="site-footer">
-		<div class="container px-4 px-lg-5">
-			<a class="footer-brand" asp-controller="Home" asp-action="Index">justarunsthing</a>
-			<div class="footer-meta">
-				<div class="footer-copy">
-					<span class="d-none d-md-inline">Copyright &copy; justarunsthing @DateTime.Now.Year</span>
-					<span class="d-md-none">&copy; @DateTime.Now.Year</span>
-				</div>
-				<div class="footer-social">
-					<a class="social-link" href="https://github.com/justarunsthing" target="_blank" aria-label="GitHub">
-						<i class="fab fa-github"></i>
-					</a>
-					<a class="social-link" href="https://www.instagram.com/justarunsthing" target="_blank" aria-label="Instagram">
-						<i class="fab fa-instagram"></i>
-					</a>
-				</div>
+		<div class="footer-built">
+			<div class="footer-by">
+				<span>Built By</span>
+				<img src="~/img/arunpun-home-logo.png" alt="" />
 			</div>
+			<p class="footer-copy">&copy;@DateTime.UtcNow.Year Arun Pun. All rights reserved.</p>
 		</div>
+		<img class="footer-wordmark" src="~/img/arunpun-logo.png" alt="Arun Pun" />
+		<nav class="footer-social" aria-label="Elsewhere">
+			<a class="social-link" href="https://github.com/justarunsthing" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<i class="fab fa-github"></i>
+			</a>
+			<a class="social-link" href="https://www.instagram.com/justarunsthing" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+				<i class="fab fa-instagram"></i>
+			</a>
+		</nav>
 	</footer>
 
 	<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
