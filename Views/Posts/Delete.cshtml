@@ -57,10 +57,13 @@
             @Html.DisplayFor(model => model.Slug)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ImageData)
+            Cover
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ImageData)
+            @if (!string.IsNullOrWhiteSpace(Model.ContentType))
+            {
+                <img class="img-fluid" width="200" src="/media/posts/@Model.Id?v=@((Model.Updated ?? Model.Created).Ticks)" alt="@Model.Title" />
+            }
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.ContentType)
