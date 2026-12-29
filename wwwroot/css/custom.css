@@ -833,6 +833,15 @@ textarea.form-control {
     border-radius: 0.55rem;
 }
 
+.delete-content {
+    max-height: 22rem;
+    overflow: auto;
+    padding: 0.85rem 1rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+}
+
 .site-main dl.row {
     margin: 0 0 1rem;
     padding: 0.5rem 0;
