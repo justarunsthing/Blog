@@ -81,7 +81,7 @@
             @Html.DisplayNameFor(model => model.Author)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Author.Id)
+            @(string.IsNullOrWhiteSpace(Model.Author?.DisplayName) ? Model.Author?.FullName : Model.Author.DisplayName)
         </dd>
     </dl>
     
