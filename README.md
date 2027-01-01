@@ -21,45 +21,6 @@ Images for blogs, posts, and users are stored on the row (`ImageData` and `Conte
 
 The live site runs on Render at https://justarunsthing-tech-blog.onrender.com.
 
-## Run it
-
-You need the .NET 9 SDK and PostgreSQL.
-
-The app reads `ConnectionStrings:DefaultConnection` through Npgsql. Do not commit a password. Locally, put the connection string in user secrets or in the environment. On Render, set `ConnectionStrings__DefaultConnection` to the Neon URL and include SSL (`sslmode=require`).
-
-```bash
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=Blog;Username=postgres;Password=YOUR_PASSWORD"
-```
-
-`appsettings.json` keeps a local template with host, port, database, and username, and an empty password. The real string comes from user secrets or `ConnectionStrings__DefaultConnection`.
-
-Startup applies EF Core migrations. It creates roles only when the database has no roles, and one administrator only when the database has no users. Set both values before that first boot. The environment variables are `Seed__Email` and `Seed__Password`. The config keys are `Seed:Email` and `Seed:Password`.
-
-```bash
-dotnet user-secrets set "Seed:Email" "you@example.com"
-dotnet user-secrets set "Seed:Password" "YOUR_PASSWORD"
-```
-
-`Services/DataService.cs` creates every `BlogRole` (Administrator and Moderator) when the roles table is empty. When the users table is empty, it creates one user with the configured email and password, hardcodes the first name Arun and the last name Pun, marks the email confirmed, and adds that user to Administrator and Moderator.
-
-Mail is Brevo. `EmailService` posts JSON to `https://api.brevo.com/v3/smtp/email` with the `api-key` header. Set `Brevo:ApiKey` (`Brevo__ApiKey` in the environment). Do not put the key in `appsettings.json`. The from address and the sender name are `MailSettings:Mail` and `MailSettings:DisplayName`. Comment notifications go to that same address.
-
-Dates are stored in UTC and shown in `Site:TimeZone`. The default is `Europe/London` (`Site__TimeZone` on Render). In winter that matches UTC. During British Summer Time, a time just before midnight UTC is the next calendar day in London.
-
-```bash
-dotnet user-secrets set "Brevo:ApiKey" "YOUR_BREVO_API_KEY"
-```
-
-Render sets `PORT`. `Program.cs` already listens on it.
-
-Start the site:
-
-```bash
-dotnet run --launch-profile https
-```
-
-Open `https://localhost:7244`.
-
 ## Stack
 
 - .NET 9, ASP.NET Core MVC, Razor, Identity
