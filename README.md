@@ -4,6 +4,8 @@ An ASP.NET Core MVC blog. A blog is a subject. Posts live inside a blog. A post 
 
 Public discovery: `/feed` is the RSS feed of Production posts, `/sitemap.xml` lists the home page, public blogs, and Production posts, and `/robots.txt` points crawlers at the sitemap. Absolute URLs use the request host, so production emits the Render host.
 
+The live site runs on Render at https://justarunsthing-tech-blog.onrender.com.
+
 ## What you can do
 
 - Read blogs and posts. The home page lists blogs that have at least one Production post, five per page.
@@ -18,8 +20,6 @@ Public discovery: `/feed` is the RSS feed of Production posts, `/sitemap.xml` li
 - Send a message from the contact page. Mail goes out through the Brevo HTTP API.
 
 Images for blogs, posts, and users are stored on the row (`ImageData` and `ContentType`) and served from `/media/blogs/{id}`, `/media/posts/{id}`, and `/media/users/{id}`. New accounts must confirm their email before they can sign in. The seeded administrator is already confirmed.
-
-The live site runs on Render at https://justarunsthing-tech-blog.onrender.com.
 
 ## Stack
 
